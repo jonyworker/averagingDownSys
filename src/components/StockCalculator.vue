@@ -7,9 +7,7 @@
     <!-- Tabs -->
     <div class="flex justify-center gap-3 mb-4">
       <button
-        class="px-4 py-2 rounded-lg font-bold transition
-               bg-blue-600 text-white shadow
-               disabled:opacity-40"
+        class="px-4 py-2 rounded-lg font-bold transition bg-blue-600 text-white shadow disabled:opacity-40"
         :disabled="tab === 'avg'"
         @click="tab = 'avg'"
       >
@@ -97,18 +95,26 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, defineProps } from "vue";
+
+const props = defineProps({
+  currentShares: { type: Number, default: 50 },
+  currentAvg: { type: Number, default: 55 },
+  marketPrice: { type: Number, default: 31 },
+  targetAvg: { type: Number, default: 45 },
+  buyShares: { type: Number, default: 10 },
+});
 
 const tab = ref("avg");
 
 // 基本輸入
-const currentShares = ref(50);
-const currentAvg = ref(55);
-const marketPrice = ref(31);
-const targetAvg = ref(45);
+const currentShares = ref(props.currentShares);
+const currentAvg = ref(props.currentAvg);
+const marketPrice = ref(props.marketPrice);
+const targetAvg = ref(props.targetAvg);
 
 // 反向購買
-const buyShares = ref(10);
+const buyShares = ref(props.buyShares);
 
 const result = ref(null);
 
